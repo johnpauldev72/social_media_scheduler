@@ -1,0 +1,32 @@
+name: Auto Post YouTube
+
+on:
+  schedule:
+    - cron: '30 12 * * *' # 12:30 UTC = 8:30 PM PHT daily
+  workflow_dispatch:     # Manual "Run workflow" button pang-test
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Run Auto-Poster
+        env:
+          PYTHONPATH: src
+          GDRIVE_GOOGLE_REFRESH_TOKEN: ${{ secrets.GDRIVE_GOOGLE_REFRESH_TOKEN }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          BLCKPSYCH_YOUTUBE_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLCKPSYCH_YOUTUBE_GOOGLE_REFRESH_TOKEN }}
+          QUITE_MARGIN_GOOGLE_REFRESH_TOKEN: ${{ secrets.QUITE_MARGIN_GOOGLE_REFRESH_TOKEN }}
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+        run: python autopost.py
