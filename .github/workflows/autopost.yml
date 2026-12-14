@@ -32,4 +32,4 @@ jobs:
           BLCKPSYCH_YOUTUBE_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLCKPSYCH_YOUTUBE_GOOGLE_REFRESH_TOKEN }}
           QUITE_MARGIN_GOOGLE_REFRESH_TOKEN: ${{ secrets.QUITE_MARGIN_GOOGLE_REFRESH_TOKEN }}
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
-        run: python autopost.py
+        run: python app.autopost.py
