@@ -8,6 +8,7 @@ from googleapiclient.errors import HttpError
 from app.adapters import get_adapters
 from app.adapters.base import MediaBundle
 from app.config import InitAppSettings
+from app.metrics import log_event
 from app.schema import PostMetadata
 from app.services import DriveService
 
@@ -64,6 +65,13 @@ def main():
 
                 for adapter in active:
                     adapter.publish(media, meta)
+                    log_event(
+                        brand=meta.brand,
+                        platform=adapter.platform_name,
+                        title=meta.title or meta.filename,
+                        status="success",
+                        detail=str(meta.publish_mode or "Published"),
+                    )
 
                 # Move lang sa Posted kapag successful lahat ng active adapters
                 drive.move(jf["id"], folder_id, posted_id)
@@ -80,6 +88,13 @@ def main():
                 print(f"API error on {jf['name']}: {e}")
 
             except Exception as e:
+                log_event(
+                    brand=meta.brand if "meta" in locals() else "Unknown",
+                    platform="pipeline",
+                    title=jf["name"],
+                    status="failed",
+                    detail=str(e)[:120],
+                )
                 print(f"Error processing {jf['name']}: {e}")
             finally:
                 for path in (json_path, video_path, thumb_path):

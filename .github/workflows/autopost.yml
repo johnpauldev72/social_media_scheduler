@@ -8,9 +8,14 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -32,4 +37,15 @@ jobs:
           BLCKPSYCH_YOUTUBE_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLCKPSYCH_YOUTUBE_GOOGLE_REFRESH_TOKEN }}
           QUITE_MARGIN_GOOGLE_REFRESH_TOKEN: ${{ secrets.QUITE_MARGIN_GOOGLE_REFRESH_TOKEN }}
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+
+
         run: uv run python -m app.autopost
+
+      - name: Update Dashboard Metrics
+        if: always()
+
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: update dashboard metrics"
+          file_pattern: docs/data.json
+

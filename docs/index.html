@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto-Poster Pipeline Metrics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <h1 class="text-2xl font-bold tracking-tight">Content Auto-Poster Dashboard</h1>
+        </div>
+        <p class="text-sm text-slate-400 mt-1">
+          GitHub Actions + Google Drive Queue + YouTube API + Make.com URL-Only Webhooks
+        </p>
+      </div>
+      <div class="text-xs text-slate-400 bg-slate-900 border border-slate-800 rounded-lg px-3 py-2">
+        Last Run: <span id="last-run" class="text-slate-200 font-medium">—</span>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
+        <p class="text-xs uppercase tracking-wider text-slate-400">Total Published</p>
+        <p id="kpi-success" class="text-3xl font-bold text-emerald-400 mt-1">0</p>
+      </div>
+      <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
+        <p class="text-xs uppercase tracking-wider text-slate-400">Success Rate</p>
+        <p id="kpi-rate" class="text-3xl font-bold text-sky-400 mt-1">—</p>
+      </div>
+      <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
+        <p class="text-xs uppercase tracking-wider text-slate-400">YouTube Uploads</p>
+        <p id="kpi-yt" class="text-3xl font-bold text-rose-400 mt-1">0</p>
+      </div>
+      <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
+        <p class="text-xs uppercase tracking-wider text-slate-400">Facebook Webhooks</p>
+        <p id="kpi-fb" class="text-3xl font-bold text-blue-400 mt-1">0</p>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center mb-4">
+      <div class="flex flex-wrap gap-2" id="filters">
+        <button data-filter="all" class="filter-btn active px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 text-white border border-slate-700">All</button>
+        <button data-filter="youtube" class="filter-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:text-white">YouTube</button>
+        <button data-filter="facebook" class="filter-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:text-white">Facebook</button>
+        <button data-filter="failed" class="filter-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:text-white">Errors</button>
+      </div>
+      <input
+        id="search"
+        type="text"
+        placeholder="Search brand or title..."
+        class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-600"
+      />
+    </div>
+
+    <!-- Logs Table -->
+    <div class="bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-900 text-xs uppercase text-slate-400 border-b border-slate-800">
+            <tr>
+              <th class="px-4 py-3">Timestamp</th>
+              <th class="px-4 py-3">Brand</th>
+              <th class="px-4 py-3">Platform</th>
+              <th class="px-4 py-3">Title / File</th>
+              <th class="px-4 py-3">Status</th>
+              <th class="px-4 py-3">Detail</th>
+            </tr>
+          </thead>
+          <tbody id="logs-body" class="divide-y divide-slate-800/70">
+            <tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">Loading metrics...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allLogs = [];
+    let currentFilter = "all";
+
+    function renderTable() {
+      const q = document.getElementById("search").value.toLowerCase();
+      const filtered = allLogs.filter((item) => {
+        const matchFilter =
+          currentFilter === "all" ||
+          (currentFilter === "failed" && item.status !== "success") ||
+          item.platform.toLowerCase() === currentFilter;
+        const matchSearch =
+          !q ||
+          item.brand.toLowerCase().includes(q) ||
+          item.title.toLowerCase().includes(q);
+        return matchFilter && matchSearch;
+      });
+
+      const tbody = document.getElementById("logs-body");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">No matching logs yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((l) => {
+        const isOk = l.status === "success";
+        const badge = isOk
+          ? `<span class="px-2 py-0.5 text-xs rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">success</span>`
+          : `<span class="px-2 py-0.5 text-xs rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20">${l.status}</span>`;
+        const platColor = l.platform.toLowerCase() === "youtube" ? "text-rose-400" : "text-blue-400";
+        return `
+          <tr class="hover:bg-slate-800/40 transition-colors">
+            <td class="px-4 py-3 text-xs text-slate-400 whitespace-nowrap">${l.time}</td>
+            <td class="px-4 py-3 font-medium text-slate-200 whitespace-nowrap">${l.brand}</td>
+            <td class="px-4 py-3 text-xs font-semibold uppercase ${platColor}">${l.platform}</td>
+            <td class="px-4 py-3 text-slate-300 max-w-xs truncate">${l.title}</td>
+            <td class="px-4 py-3">${badge}</td>
+            <td class="px-4 py-3 text-xs text-slate-400 max-w-xs truncate">${l.detail || "—"}</td>
+          </tr>`;
+      }).join("");
+    }
+
+    async function loadMetrics() {
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`);
+        const data = await res.json();
+        allLogs = data.logs || [];
+
+        const ok = data.totals?.success || 0;
+        const fail = data.totals?.failed || 0;
+        const total = ok + fail;
+
+        document.getElementById("last-run").textContent = data.last_run || "Never";
+        document.getElementById("kpi-success").textContent = ok;
+        document.getElementById("kpi-rate").textContent = total ? `${Math.round((ok / total) * 100)}%` : "—";
+        document.getElementById("kpi-yt").textContent = allLogs.filter((l) => l.platform === "youtube" && l.status === "success").length;
+        document.getElementById("kpi-fb").textContent = allLogs.filter((l) => l.platform === "facebook" && l.status === "success").length;
+
+        renderTable();
+      } catch {
+        document.getElementById("logs-body").innerHTML =
+          `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">Waiting for first GitHub Actions run...</td></tr>`;
+      }
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          b.classList.remove("bg-slate-800", "text-white", "border-slate-700");
+          b.classList.add("bg-slate-900", "text-slate-400", "border-slate-800");
+        });
+        btn.classList.add("bg-slate-800", "text-white", "border-slate-700");
+        btn.classList.remove("bg-slate-900", "text-slate-400", "border-slate-800");
+        currentFilter = btn.dataset.filter;
+        renderTable();
+      });
+    });
+
+    document.getElementById("search").addEventListener("input", renderTable);
+    loadMetrics();
+  </script>
+</body>
+</html>
