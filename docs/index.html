@@ -55,7 +55,7 @@
       <input
         id="search"
         type="text"
-        placeholder="Search brand or title..."
+        placeholder="Search title..."
         class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-600"
       />
     </div>
@@ -67,7 +67,6 @@
           <thead class="bg-slate-900 text-xs uppercase text-slate-400 border-b border-slate-800">
             <tr>
               <th class="px-4 py-3">Timestamp</th>
-              <th class="px-4 py-3">Brand</th>
               <th class="px-4 py-3">Platform</th>
               <th class="px-4 py-3">Title / File</th>
               <th class="px-4 py-3">Status</th>
@@ -82,21 +81,30 @@
     </div>
   </div>
 
-  <script>
+    <script>
     let allLogs = [];
     let currentFilter = "all";
 
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
     function renderTable() {
-      const q = document.getElementById("search").value.toLowerCase();
+      const q = (document.getElementById("search").value || "").toLowerCase();
       const filtered = allLogs.filter((item) => {
+        const plat = (item.platform || "").toLowerCase();
+        const status = (item.status || "").toLowerCase();
+        const title = (item.title || "").toLowerCase();
+
         const matchFilter =
           currentFilter === "all" ||
-          (currentFilter === "failed" && item.status !== "success") ||
-          item.platform.toLowerCase() === currentFilter;
-        const matchSearch =
-          !q ||
-          item.brand.toLowerCase().includes(q) ||
-          item.title.toLowerCase().includes(q);
+          (currentFilter === "failed" && status !== "success") ||
+          plat === currentFilter;
         return matchFilter && matchSearch;
       });
 
@@ -107,19 +115,24 @@
       }
 
       tbody.innerHTML = filtered.map((l) => {
-        const isOk = l.status === "success";
+        const status = l.status || "unknown";
+        const plat = (l.platform || "unknown").toLowerCase();
+        const isOk = status === "success";
         const badge = isOk
           ? `<span class="px-2 py-0.5 text-xs rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">success</span>`
-          : `<span class="px-2 py-0.5 text-xs rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20">${l.status}</span>`;
-        const platColor = l.platform.toLowerCase() === "youtube" ? "text-rose-400" : "text-blue-400";
+          : `<span class="px-2 py-0.5 text-xs rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20">${escapeHtml(status)}</span>`;
+
+        const platColor =
+          plat === "youtube" ? "text-rose-400" :
+          plat === "facebook" ? "text-blue-400" : "text-amber-400";
+
         return `
           <tr class="hover:bg-slate-800/40 transition-colors">
-            <td class="px-4 py-3 text-xs text-slate-400 whitespace-nowrap">${l.time}</td>
-            <td class="px-4 py-3 font-medium text-slate-200 whitespace-nowrap">${l.brand}</td>
-            <td class="px-4 py-3 text-xs font-semibold uppercase ${platColor}">${l.platform}</td>
-            <td class="px-4 py-3 text-slate-300 max-w-xs truncate">${l.title}</td>
+            <td class="px-4 py-3 text-xs text-slate-400 whitespace-nowrap">${escapeHtml(l.time || "—")}</td>
+            <td class="px-4 py-3 text-xs font-semibold uppercase ${platColor}">${escapeHtml(plat)}</td>
+            <td class="px-4 py-3 text-slate-300 max-w-xs truncate" title="${escapeHtml(l.title)}">${escapeHtml(l.title || "—")}</td>
             <td class="px-4 py-3">${badge}</td>
-            <td class="px-4 py-3 text-xs text-slate-400 max-w-xs truncate">${l.detail || "—"}</td>
+            <td class="px-4 py-3 text-xs text-slate-400 max-w-xs truncate" title="${escapeHtml(l.detail)}">${escapeHtml(l.detail || "—")}</td>
           </tr>`;
       }).join("");
     }
@@ -127,8 +140,9 @@
     async function loadMetrics() {
       try {
         const res = await fetch(`./data.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        allLogs = data.logs || [];
+        allLogs = Array.isArray(data.logs) ? data.logs : [];
 
         const ok = data.totals?.success || 0;
         const fail = data.totals?.failed || 0;
@@ -137,13 +151,15 @@
         document.getElementById("last-run").textContent = data.last_run || "Never";
         document.getElementById("kpi-success").textContent = ok;
         document.getElementById("kpi-rate").textContent = total ? `${Math.round((ok / total) * 100)}%` : "—";
-        document.getElementById("kpi-yt").textContent = allLogs.filter((l) => l.platform === "youtube" && l.status === "success").length;
-        document.getElementById("kpi-fb").textContent = allLogs.filter((l) => l.platform === "facebook" && l.status === "success").length;
+        document.getElementById("kpi-yt").textContent =
+          data.totals?.youtube ?? allLogs.filter((l) => l.platform === "youtube" && l.status === "success").length;
+        document.getElementById("kpi-fb").textContent =
+          data.totals?.facebook ?? allLogs.filter((l) => l.platform === "facebook" && l.status === "success").length;
 
         renderTable();
-      } catch {
+      } catch (err) {
         document.getElementById("logs-body").innerHTML =
-          `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">Waiting for first GitHub Actions run...</td></tr>`;
+          `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">Unable to load metrics (${escapeHtml(err.message)}).</td></tr>`;
       }
     }
 

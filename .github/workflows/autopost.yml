@@ -1,9 +1,9 @@
 name: Auto Post YouTube
 
 on:
+  workflow_dispatch:
   schedule:
-    - cron: '30 12 * * *' # 12:30 UTC = 8:30 PM PHT daily
-  workflow_dispatch:     # Manual "Run workflow" button pang-test
+    - cron: '0 9 * * *' # 9:00 UTC = 5:00 PM PHT daily
 
 jobs:
   publish:
@@ -37,13 +37,10 @@ jobs:
           BLCKPSYCH_YOUTUBE_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLCKPSYCH_YOUTUBE_GOOGLE_REFRESH_TOKEN }}
           QUITE_MARGIN_GOOGLE_REFRESH_TOKEN: ${{ secrets.QUITE_MARGIN_GOOGLE_REFRESH_TOKEN }}
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
-
-
         run: uv run python -m app.autopost
 
       - name: Update Dashboard Metrics
         if: always()
-
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: update dashboard metrics"
