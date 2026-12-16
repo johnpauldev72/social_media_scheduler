@@ -2,8 +2,8 @@ name: Auto Post YouTube
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 9 * * *' # 9:00 UTC = 5:00 PM PHT daily
+#  schedule:
+#    - cron: '0 9 * * *' # 9:00 UTC = 5:00 PM PHT daily
 
 jobs:
   publish:
