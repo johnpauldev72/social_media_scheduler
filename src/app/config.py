@@ -19,6 +19,8 @@ class AppSettings(BaseSettings):
     POSTED_FOLDER_NAME : str  = "Posted"
     MAKE_WEBHOOK_URL :str
 
+    METRIC_PATH : Path = Path(__file__).parent.parent.parent.resolve()
+
 
 
 import os
@@ -69,3 +71,4 @@ def get_scheduled_unix(self) -> int | None:
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
         return int(dt.timestamp())
+

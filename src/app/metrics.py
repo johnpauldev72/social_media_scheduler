@@ -2,8 +2,10 @@ import json
 import os
 from datetime import datetime, timezone, timedelta
 
+from app.config import InitAppSettings
+
 PHT = timezone(timedelta(hours=8))
-METRICS_PATH = "../../../docs/data.json"
+METRICS_PATH = InitAppSettings.METRIC_PATH / "docs/data.json"
 
 
 def log_event(brand: str, platform: str, title: str, status: str, detail: str = ""):

@@ -80,4 +80,4 @@ class DriveService:
             fileId=file_id,
             body={"type": "anyone", "role": "reader"},
         ).execute()
-        return f"https://drive.google.com/uc?export=download&id={file_id}"
+        return f"https://drive.usercontent.google.com/download?id={file_id}&export=download&confirm=t"
