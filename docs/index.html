@@ -74,14 +74,14 @@
             </tr>
           </thead>
           <tbody id="logs-body" class="divide-y divide-slate-800/70">
-            <tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">Loading metrics...</td></tr>
+            <tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">Loading metrics...</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </div>
 
-    <script>
+  <script>
     let allLogs = [];
     let currentFilter = "all";
 
@@ -105,12 +105,13 @@
           currentFilter === "all" ||
           (currentFilter === "failed" && status !== "success") ||
           plat === currentFilter;
+        const matchSearch = !q || title.includes(q);
         return matchFilter && matchSearch;
       });
 
       const tbody = document.getElementById("logs-body");
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">No matching logs yet.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">No matching logs yet.</td></tr>`;
         return;
       }
 
@@ -159,7 +160,7 @@
         renderTable();
       } catch (err) {
         document.getElementById("logs-body").innerHTML =
-          `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">Unable to load metrics (${escapeHtml(err.message)}).</td></tr>`;
+          `<tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">Unable to load metrics (${escapeHtml(err.message)}).</td></tr>`;
       }
     }
 
