@@ -79,6 +79,7 @@ def main():
                     drive.move(thumb_file["id"], folder_id, posted_id)
                 print(f"[{meta.brand}] Done! Moved files to '{InitAppSettings.POSTED_FOLDER_NAME}'.")
                 time.sleep(35)
+
             except HttpError as e:
                 if "quotaExceeded" in str(e):
                     print("YouTube daily quota reached. Itutuloy ang natirang queue sa next run.")
@@ -88,7 +89,6 @@ def main():
 
             except Exception as e:
                 log_event(
-                    brand=meta.brand if "meta" in locals() else "Unknown",
                     platform="pipeline",
                     title=jf["name"],
                     status="failed",
@@ -103,3 +103,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+    print("[DONE] Autopost run finished and metrics updated.")

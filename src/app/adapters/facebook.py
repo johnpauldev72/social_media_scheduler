@@ -28,6 +28,15 @@ class FacebookWebhookAdapter(PublisherAdapter):
 
         # Gawing public-readable ang file sa Drive para makuha ng Facebook via URL
         video_url = self.drive.make_public(media.video_file_id)
+        time.sleep(3)
+        # Debug check: i-verify kung valid video talaga at hindi 404 o HTML warning page
+        with requests.get(video_url, stream=True, allow_redirects=True, timeout=15) as chk:
+            print(
+                f"[DEBUG FB file={meta.filename} | id={media.video_file_id} "
+                f"| status={chk.status_code} | type={chk.headers.get('Content-Type')} "
+                f"| size={chk.headers.get('Content-Length')} | url={video_url}"
+            )
+
 
         payload = {
             "brand": meta.brand,
@@ -44,6 +53,5 @@ class FacebookWebhookAdapter(PublisherAdapter):
 
         res = requests.post(webhook_url, json=payload, timeout=30)
         res.raise_for_status()
-
-        print(f"[Facebook | {meta.brand}] Sent URL-only webhook to Make.com!")
+        print(f"[DEBUG FB | {meta.brand}] Make webhook status={res.status_code} | body={res.text[:120]}")
         return video_url
