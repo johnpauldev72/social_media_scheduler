@@ -8,7 +8,7 @@ PHT = timezone(timedelta(hours=8))
 METRICS_PATH = InitAppSettings.METRIC_PATH / "docs/data.json"
 
 
-def log_event(brand: str, platform: str, title: str, status: str, detail: str = ""):
+def log_event(platform: str, title: str, status: str, detail: str = ""):
     os.makedirs(os.path.dirname(METRICS_PATH), exist_ok=True)
     data = {"last_run": None, "totals": {"success": 0, "failed": 0}, "logs": []}
 
@@ -26,7 +26,6 @@ def log_event(brand: str, platform: str, title: str, status: str, detail: str = 
 
     data["logs"].insert(0, {
         "time": now_pht,
-        "brand": brand,
         "platform": platform,
         "title": title,
         "status": status,

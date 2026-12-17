@@ -66,7 +66,6 @@ def main():
                 for adapter in active:
                     adapter.publish(media, meta)
                     log_event(
-                        brand=meta.brand,
                         platform=adapter.platform_name,
                         title=meta.title or meta.filename,
                         status="success",
