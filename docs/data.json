@@ -1,28 +1,35 @@
 {
-  "last_run": "2026-12-17 08:41 PM PHT",
+  "last_run": "2026-12-18 08:50 PM PHT",
   "totals": {
-    "success": 10,
+    "success": 14,
     "failed": 0
   },
   "logs": [
     {
-      "time": "2026-12-17 08:41 PM PHT",
+      "time": "2026-12-18 08:50 PM PHT",
       "platform": "facebook",
-      "title": "Paano Tinalo ng 1 Bakery ang 20,000-sqm SM Mall?",
+      "title": "The $100 Million Diamond Heist That Beat a 100% Unbreakable Vault",
       "status": "success",
       "detail": "scheduled"
     },
     {
-      "time": "2026-12-17 08:32 PM PHT",
-      "platform": "youtube",
-      "title": "Ask for Too Much First\u2014They'll Say Yes to What You Really Want",
+      "time": "2026-12-18 08:49 PM PHT",
+      "platform": "facebook",
+      "title": "Nag-Giyera sa GC Dahil sa \u20b150!",
       "status": "success",
       "detail": "scheduled"
     },
     {
-      "time": "2026-12-17 08:32 PM PHT",
+      "time": "2026-12-18 08:49 PM PHT",
       "platform": "facebook",
-      "title": "Ask for Too Much First\u2014They'll Say Yes to What You Really Want",
+      "title": "Akala mo smooth, biglang lipad \ud83d\ude02",
+      "status": "success",
+      "detail": "scheduled"
+    },
+    {
+      "time": "2026-12-18 08:48 PM PHT",
+      "platform": "facebook",
+      "title": "This One Magic Word Lets You Cut Any Line",
       "status": "success",
       "detail": "scheduled"
     }
