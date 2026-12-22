@@ -1,10 +1,45 @@
 {
-  "last_run": "2026-12-21 05:04 PM PHT",
+  "last_run": "2026-12-22 05:03 PM PHT",
   "totals": {
-    "success": 30,
+    "success": 35,
     "failed": 0
   },
   "logs": [
+    {
+      "time": "2026-12-22 05:03 PM PHT",
+      "platform": "facebook",
+      "title": "Nagpa-Gupit ng \"Trim Lang Po\", Umuwing Parang Avatar!",
+      "status": "success",
+      "detail": "scheduled"
+    },
+    {
+      "time": "2026-12-22 05:02 PM PHT",
+      "platform": "facebook",
+      "title": "Ranking High Heels Fails (Part 1) \ud83d\ude02",
+      "status": "success",
+      "detail": "scheduled"
+    },
+    {
+      "time": "2026-12-22 05:02 PM PHT",
+      "platform": "facebook",
+      "title": "How Starbucks Quietly Operates Like a $1.8 Billion Bank",
+      "status": "success",
+      "detail": "scheduled"
+    },
+    {
+      "time": "2026-12-22 05:01 PM PHT",
+      "platform": "youtube",
+      "title": "Youre_Missing_Half_of_Whats_Right_in_Front_of_You_yt.mp4",
+      "status": "success",
+      "detail": "immediate"
+    },
+    {
+      "time": "2026-12-22 05:00 PM PHT",
+      "platform": "facebook",
+      "title": "Youre_Missing_Half_of_Whats_Right_in_Front_of_You_fb.mp4",
+      "status": "success",
+      "detail": "immediate"
+    },
     {
       "time": "2026-12-21 05:04 PM PHT",
       "platform": "facebook",
