@@ -1,10 +1,52 @@
 {
-  "last_run": "2026-12-22 05:03 PM PHT",
+  "last_run": "2026-12-23 05:04 PM PHT",
   "totals": {
-    "success": 35,
+    "success": 41,
     "failed": 0
   },
   "logs": [
+    {
+      "time": "2026-12-23 05:04 PM PHT",
+      "platform": "facebook",
+      "title": "SeeThroughIt_Ep21_What_Happens_If_You_Open_An_Airplane_Door_Mid_Flight.mp4",
+      "status": "success",
+      "detail": "scheduled"
+    },
+    {
+      "time": "2026-12-23 05:03 PM PHT",
+      "platform": "facebook",
+      "title": "Akala Ko Kuripot ang Kuya Ko\u2026 Hanggang sa Makita Ko ang Laman ng Drawer Niya",
+      "status": "success",
+      "detail": "scheduled"
+    },
+    {
+      "time": "2026-12-23 05:02 PM PHT",
+      "platform": "youtube",
+      "title": "Never Tell a Car Dealer You Have Cash",
+      "status": "success",
+      "detail": "scheduled"
+    },
+    {
+      "time": "2026-12-23 05:02 PM PHT",
+      "platform": "facebook",
+      "title": "Ranking High Heels Fails (Part 2) \ud83d\ude02",
+      "status": "success",
+      "detail": "scheduled"
+    },
+    {
+      "time": "2026-12-23 05:01 PM PHT",
+      "platform": "youtube",
+      "title": "Can_You_Wait_15_Minutes_It_Might_Predict_Your_Whole_Future_yt.mp4",
+      "status": "success",
+      "detail": "immediate"
+    },
+    {
+      "time": "2026-12-23 05:00 PM PHT",
+      "platform": "facebook",
+      "title": "Can_You_Wait_15_Minutes_It_Might_Predict_Your_Whole_Future_fb.mp4",
+      "status": "success",
+      "detail": "immediate"
+    },
     {
       "time": "2026-12-22 05:03 PM PHT",
       "platform": "facebook",
