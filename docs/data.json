@@ -1,10 +1,45 @@
 {
-  "last_run": "2026-12-23 05:04 PM PHT",
+  "last_run": "2026-12-24 05:03 PM PHT",
   "totals": {
-    "success": 41,
-    "failed": 0
+    "success": 45,
+    "failed": 1
   },
   "logs": [
+    {
+      "time": "2026-12-24 05:03 PM PHT",
+      "platform": "pipeline",
+      "title": "future_self_procrastination_9x16.json",
+      "status": "failed",
+      "detail": "1 validation error for PostMetadata\nfilename\n  Field required [type=missing, input_value={'schema_version': 'multi... 'P"
+    },
+    {
+      "time": "2026-12-24 05:02 PM PHT",
+      "platform": "facebook",
+      "title": "The World's Tallest Statue Has a Secret Room Inside Its Chest",
+      "status": "success",
+      "detail": "scheduled"
+    },
+    {
+      "time": "2026-12-24 05:01 PM PHT",
+      "platform": "youtube",
+      "title": "Nothing_Makes_People_Snap_Faster_Than_Unfair_Pay_yt.mp4",
+      "status": "success",
+      "detail": "immediate"
+    },
+    {
+      "time": "2026-12-24 05:01 PM PHT",
+      "platform": "facebook",
+      "title": "Nothing_Makes_People_Snap_Faster_Than_Unfair_Pay_fb.mp4",
+      "status": "success",
+      "detail": "immediate"
+    },
+    {
+      "time": "2026-12-24 05:00 PM PHT",
+      "platform": "facebook",
+      "title": "Ranking Basketball Fails \u2014 Ngiwi Sketch (Part 1) \ud83d\ude02",
+      "status": "success",
+      "detail": "scheduled"
+    },
     {
       "time": "2026-12-23 05:04 PM PHT",
       "platform": "facebook",
