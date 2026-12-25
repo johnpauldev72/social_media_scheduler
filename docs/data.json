@@ -1,10 +1,45 @@
 {
-  "last_run": "2026-12-24 05:03 PM PHT",
+  "last_run": "2026-12-25 05:02 PM PHT",
   "totals": {
-    "success": 45,
-    "failed": 1
+    "success": 48,
+    "failed": 3
   },
   "logs": [
+    {
+      "time": "2026-12-25 05:02 PM PHT",
+      "platform": "pipeline",
+      "title": "pasko_aguinaldo_9x16.json",
+      "status": "failed",
+      "detail": "1 validation error for PostMetadata\nfilename\n  Field required [type=missing, input_value={'schema_version': 'multi... 'P"
+    },
+    {
+      "time": "2026-12-25 05:02 PM PHT",
+      "platform": "pipeline",
+      "title": "SeeThroughIt_Ep19_The_Line_Mirror_City.json",
+      "status": "failed",
+      "detail": "2 validation errors for PostMetadata\nfilename\n  Field required [type=missing, input_value={'schema_version': 'multi...No"
+    },
+    {
+      "time": "2026-12-25 05:02 PM PHT",
+      "platform": "youtube",
+      "title": "That 2-for-$5 Grocery Tag Is a Lie",
+      "status": "success",
+      "detail": "scheduled"
+    },
+    {
+      "time": "2026-12-25 05:01 PM PHT",
+      "platform": "youtube",
+      "title": "Want_Someone_to_Like_You_Ask_Them_for_a_Small_Favor_yt.mp4",
+      "status": "success",
+      "detail": "immediate"
+    },
+    {
+      "time": "2026-12-25 05:00 PM PHT",
+      "platform": "facebook",
+      "title": "Ranking Basketball Fails \u2014 Ngiwi Sketch (Part 2) \ud83d\ude02",
+      "status": "success",
+      "detail": "scheduled"
+    },
     {
       "time": "2026-12-24 05:03 PM PHT",
       "platform": "pipeline",
