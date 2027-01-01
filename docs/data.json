@@ -1,10 +1,38 @@
 {
-  "last_run": "2026-12-31 05:02 PM PHT",
+  "last_run": "2027-01-01 05:02 PM PHT",
   "totals": {
-    "success": 73,
-    "failed": 7
+    "success": 76,
+    "failed": 8
   },
   "logs": [
+    {
+      "time": "2027-01-01 05:02 PM PHT",
+      "platform": "pipeline",
+      "title": "bro_gojo_taho_iskinita_v3_synced_9x16.json",
+      "status": "failed",
+      "detail": "1 validation error for PostMetadata\nplatforms.youtube.title\n  Field required [type=missing, input_value={'enabled': Fals"
+    },
+    {
+      "time": "2027-01-01 05:01 PM PHT",
+      "platform": "facebook",
+      "title": "$3,000 a Day Locked in Steel \u2014 How Saturation Divers Survive 28 Days Under Pressure",
+      "status": "success",
+      "detail": "scheduled"
+    },
+    {
+      "time": "2027-01-01 05:01 PM PHT",
+      "platform": "facebook",
+      "title": "Ranking Top 5 Pinoy Viral Fails \u2014 Ngiwi Sketch (Part 2) \ud83d\ude02",
+      "status": "success",
+      "detail": "scheduled"
+    },
+    {
+      "time": "2027-01-01 05:00 PM PHT",
+      "platform": "youtube",
+      "title": "What Happens to Your Brain If You Don't Speak for 72 Hours? #shorts",
+      "status": "success",
+      "detail": "scheduled"
+    },
     {
       "time": "2026-12-31 05:02 PM PHT",
       "platform": "pipeline",
